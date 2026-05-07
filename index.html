@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <style>
+        *{
+            text-decoration: none;
+            scroll-behavior: smooth;
+        }
+        body{
+            margin: 0px;
+            overflow-x: hidden;
+            color: white;
+            background-color: black ;
+            user-select: none;
+        }
+        img{
+            height: 600px;
+            z-index: 1;
+        }
+        .img{
+            filter: drop-shadow(0 10px 35px rgba(0, 170, 255, 0.6));
+            animation: move 3s infinite ease-in-out;
+        } 
+        .about{
+            width: 40vw;
+            padding: 1rem;
+            padding-top: 0px;
+        }
+        @keyframes move {
+            0%{
+                transform: translateY(0);
+            }
+            50%{
+                transform: translateY(-3%);
+            }
+            100%{
+                transform: translateY(0);
+            }
+        }
+        @font-face {
+            font-family: "my";
+            src: url("Heavitas.ttf");
+        }
+        @font-face {
+            font-family: "para";
+            src: url("MADE\ Tommy\ Soft\ Bold\ PERSONAL\ USE.otf");
+        }
+       
+        .container{
+            scroll-margin-top: 80px;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            width: 90rem;
+            margin:auto;
+        }
+        .para{
+            font-size: 1rem;
+            letter-spacing: 1px;
+            font-family: "para";
+            padding-top: 100px;
+        }
+        .forname{
+            font-size: 2rem;
+            padding: 10px;
+            color:rgb(0, 179, 255);
+            font-family: "my";
+        }
+        .frontend{
+            font-size: 2rem;
+            padding: 10px;
+            padding-right: 0;
+            color:rgb(0, 179, 255);;
+            font-family: "my";
+        }
+        .styleliketypewriter{
+            font-size: 3rem;
+            padding: 10px;
+            color:white;
+            font-family: "para";
+            padding: 0;
+            animation: type 1s infinite linear;
+        }
+        @keyframes type {
+            from{
+                opacity:calc(0);
+            }
+            to{
+                opacity:calc(1)
+            }
+        }
+        @font-face {
+            font-family: "nav";
+            src: url("Harper-Bold\ Personal\ Use.otf");
+        }
+        .nav{
+            display: flex;
+            padding-left: 20px;
+            font-family: "nav";
+            height: 10vh;
+            width: 100%;
+            position: sticky;
+            top:0;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+        .btn{
+            margin-right: 50px;
+            height: 3rem;
+            width: 11rem;
+            border:none;
+            cursor: pointer;
+            border-radius: 10px;
+            background: linear-gradient(to top right, rgb(0, 157,255), rgb(0, 238, 255), rgb(0, 157,255)) ;
+            font-size: 1rem;
+            color:rgb(255, 255, 255);
+            font-weight:900;
+            box-shadow: 0px 0px 10px rgb(0, 170, 255);
+            animation: zoom 2s infinite linear;
+        }
+        #send{
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgb(0, 170, 255);
+            margin-left:5%;
+            animation:none;
+        }
+        .form{
+            height: 3rem;
+            width: 12rem;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            color:rgb(255, 255, 255);
+            font-weight:900;
+            background-color:rgba(0, 170, 255, 0) ;
+            border: 2px solid rgb(0, 157,255);
+            color:rgb(0, 157,255);
+            border-radius: 10px;
+        }
+        .btn:hover{
+            box-shadow: none;
+            background: none;
+            background-color: rgba(0, 170, 255, 0);
+            border: 2px solid rgb(0, 157,255);
+            color: rgb(0, 157,255);
+        }
+        @keyframes zoom {
+            0%{
+                transform: scale(1);
+            }
+            50%{
+                transform: scale(1.1);
+            }
+            100%{
+                transform: scale(1);
+            }
+        }
+        .fora{
+            display: flex;
+            gap: 90px;
+            position: fixed;
+            right:80px;
+            padding-top: 10px;
+            cursor: pointer;
+        }
+        #HOME,
+        #SKILL,
+        #PROJECT,
+        #CONTACT{
+            margin-top:15px;
+            background-color: rgba(0,0, 0,0);
+            border: none;
+            font-weight: 900;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color:rgb(0, 179, 255);
+        }
+        #HOME{
+            color: white;
+        }
+        .forarrowimg{
+            height:10vh;
+            text-align: center;
+        }
+        .arrow{
+            height: 80px;
+            width: 7vw;
+            animation: arrow 1s infinite ease-in-out;
+            filter: drop-shadow(0px 0px 10px  white);
+            cursor: pointer;
+            object-fit: cover;
+            margin: auto;
+        }
+        @keyframes arrow {
+            0%{
+                transform: translateY(0);
+            }
+            50%{
+                transform: translateY(-20%);
+            }
+            100%{
+                transform: translateY(0);
+            }
+        }
+        .project{
+            overflow: auto;
+            scroll-margin-top: 100px;
+            height: 50vh;
+            width: 90rem;
+            margin: 20px auto;
+            border-radius: 20px;
+            background-color: rgba(1, 95, 150, 0.2);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .forprojectimgdetails{
+            height: 50vh;
+        }
+        .forimg{
+            display: block;
+            height: 40vh;
+            width:40rem;
+            object-fit: cover;
+            margin: auto;
+            border-radius: 10px;
+        }
+        .logo{
+            width:5rem;
+            border-radius: 10px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.7);
+            height: 5rem;
+            object-fit: cover;
+            margin: 20px;
+        }
+        .mode{
+            border: 2px solid rgb(0, 183, 255);
+            height: 20px;
+            width: 50px;
+            border-radius: 20px;
+            margin-top:10px;
+            display: flex;
+            font-size: 0.8rem;
+            justify-content: space-between;
+        }
+        .forform{
+            height: 85vh;
+            width: 80rem;
+            margin: auto;
+            border-radius: 50px;
+
+        }
+        input{
+            background-color: rgba(0, 191, 255, 0);
+            border: 2px solid rgb(103, 214, 255);
+            color: white;
+            font-size: 1rem;
+            font-family: para;
+            padding: 10px;
+            width: 33rem;
+            height: 30px;
+            margin: 20px;
+            margin-top:0;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px rgb(0, 187, 255);
+
+        }
+        input:focus{
+            outline:none;
+        }
+        input::placeholder{
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+            font-family: para;
+        }
+        textarea{
+            border: 2px solid rgb(103, 214, 255);
+            background-color: rgba(0, 0, 255, 0);
+            border-radius: 20px;
+            height: 15rem;
+            width: 70rem;
+            margin: 4%;
+            margin-top: 0;
+            padding: 20px;
+            font-family: para;
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0px 0px 20px rgb(0, 187, 255);
+            resize: none;
+        }
+        textarea:focus{
+            outline:none;
+        }
+        #divforskillandtool{
+            margin:20px auto;
+            height: 600px;
+            width: 83rem;
+            padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .skill{
+            border: 2px solid rgba(0, 179, 255, 0.5); 
+            display: flex; height:110px; 
+            width: 400px; 
+            border-radius: 10px;
+            margin-right: 60px;
+            transition: transform 0.5s ease-in-out;
+        }
+        .skill:hover{
+            transform: translateY(-10px);
+            box-shadow: 0px 0px 10px #00b3ff;
+            background-color:#00b3ff ;
+        }
+    
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="#home" style="margin-top: 20px" id="h2"><span style="color:white; font-size: 30px;">Port</span><span style="color:rgb(0, 179, 255); font-size: 40px;">folio</span></a>
+        <div class="fora">
+            <a href="#home" id="HOME">HOME</a>
+            <a href="#project" id="PROJECT">PROJECTS</a>
+            <a href="#divforskillandtool" id="SKILL">SKILLS & TOOLS</a>
+            <a href="#contact" id="CONTACT">CONTACT</a>
+            <img id="music" style="height:20px; margin-top: 15px;" src="musicoff.png">
+            <div class="mode">
+                 <p id="on" style=" text-align: center; height: 10px; margin: 2px; display: inline">ON</p>
+                <div id="switch" style="background-color: white; height:20px; width: 20px; border-radius: 10px; box-shadow:0 0 10px #00b3ff,0 0 20px #00b3ff,0 0 30px #00b3ff;">
+                    <img style=" height:20px; width: 20px; border-radius: 10px; object-fit: cover;" src="moon.jpg">
+                </div>
+                <p id="off" style=" text-align: center; height: 10px; margin: 2px; display: none;">OFF </p>
+            </div>
+        </div>
+    </nav>
+    <div id="outer" style="display: block;">
+        <div class="container" id="home">
+            <div class="img">
+                <img src="port.png">
+            </div>
+            <div class="contact" style=" width: 40rem">
+                <p class="para">Hi, I’m <span class="forname">Preeti Singh</span>a passionate <br><span class="frontend">Front-end developer</span><span class="styleliketypewriter">|</span><br><br> with a strong foundation in HTML, CSS, and JavaScript, and I’m currently exploring backend development with Node.js. I enjoy turning ideas into interactive, user-friendly web experiences and constantly push myself to learn new technologies. I’m actively building projects to sharpen my skills and grow as a full-stack developer.</span> </p>
+                <a href="Preeti Singh resume.pdf" download>
+                    <button class="btn">DOWNLOAD CV</button>
+                </a>
+                <a href="Preeti Singh resume.pdf" target="_blank">
+                    <button class="form" id="viewcv">VIEW CV</button>
+                </a><br><br><br>
+                <a href="https://www.linkedin.com/in/preetisingh-dev/" target="_blank">
+                    <img src="linkedin.png" style="height:44px; padding-right: 40px; filter: drop-shadow(0px 0px 10px rgb(0, 191, 255))">
+                </a>
+                <a href="https://www.instagram.com/pritisingh.16/" target="_blank">
+                    <img src="instagram.png" style="height:40px; padding-right: 40px;  filter: drop-shadow(0px 0px 10px rgb(0, 191, 255))">
+                </a>
+                <a href="https://github.com/Preeti16-commits" target="_blank">
+                    <img src="github.png" style="height:40px;  filter: drop-shadow(0px 0px 10px rgb(0, 191, 255))">
+                </a>
+            </div>
+        </div>
+        <div class="forarrowimg">
+            <img src="whitearrow.png" class="arrow">
+        </div>
+        <br><br><br>
+
+        <div class="project" id="project">
+            <div class="forimage">
+                <p style="font-family:'my';font-size:1.5rem ; height:5vh; margin:0px; padding:10px; padding-left: 40px;">Image -</p>
+                <img class="forimg" src="game.png">
+            </div>
+            <div class="forprojectimgdetails">
+                <div class="forlogo" style="display:flex">
+                    <img src="gamelogo.jpeg" class="logo">
+                    <h2 style="font-family: 'my';font-size:1.5rem ; height:5vh; margin:30px; padding:10px">- TRIVIA BATTLE</h2>
+                </div>
+                <p style="font-family: 'my';opacity:calc(0.5); text-align: center; padding: 10px;">Trivia Battle is a two-player web-based quiz game built with HTML, CSS, and JavaScript. Players choose categories, answer API-based questions of increasing difficulty, and earn points accordingly. The game features turn-based gameplay, dynamic scoring, animations, and sound effects, ending with a final winner or draw screen.</p>
+                <a href=" https://preeti16-commits.github.io/game/" target="_blank">
+                    <button class="btn" style="animation: none;">VISIT HERE</button>
+                </a>
+                
+            </div>
+        </div>
+
+
+        
+        <div class="project">
+            <div class="forimage">
+                <p style="font-family: 'my';font-size:1.5rem ; height:5vh; margin:0px; padding:10px; padding-left: 40px;">Image -</p>
+                <img class="forimg" src="food.png">
+            </div>
+            <div class="forprojectimgdetails">
+                <div class="forlogo" style="display:flex">
+                    <img src="foodlogo.avif" class="logo">
+                    <h2 style="font-family: 'my';font-size:1.5rem ; height:5vh; margin:30px; padding:10px">- panipat favours</h2>
+                </div>
+                <p style="font-family: 'my';opacity:calc(0.5); text-align: center; padding: 10px;">A responsive food-themed website showcasing cuisines and top restaurants across India using HTML and CSS with animations and hover effects.</p>
+                <a href="https://preeti16-commits.github.io/online-food/" target="_blank">
+                    <button class="btn" style="animation: none;">VISIT HERE</button>
+                </a>
+                
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="forimage">
+                <p style="font-family: 'my';font-size:1.5rem ; height:5vh; margin:0px; padding:10px; padding-left: 40px;">Image -</p>
+                <img class="forimg" src="weather.png">
+            </div>
+            <div class="forprojectimgdetails">
+                <div class="forlogo" style="display:flex">
+                    <img src="weatherlogo.jpg" class="logo">
+                    <h2 style="font-family: 'my';font-size:1.5rem ; height:5vh; margin:30px; padding:10px">- weather updates</h2>
+                </div>
+                <p style="font-family: 'my';opacity:calc(0.5); text-align: center; padding: 10px;">Weather Updates is a simple web application built using HTML, CSS, and JavaScript that fetches real-time weather data from the OpenWeather API. Users can search by city to view current weather conditions and temperature with a clean, responsive UI.</p>
+                <a href="https://preeti16-commits.github.io/weather_update/" target="_blank">
+                    <button class="btn" style="animation: none;">VISIT HERE</button>
+                </a>
+                
+            </div>
+        </div>
+
+        <div class="project">
+            <div class="forimage">
+                <p style="font-family: 'my';font-size:1.5rem ; height:5vh; margin:0px; padding:10px; padding-left: 40px;">Image -</p>
+                <img class="forimg" src="dairymilk.png">
+            </div>
+            <div class="forprojectimgdetails">
+                <div class="forlogo" style="display:flex">
+                    <img src="dairylogo.png" class="logo">
+                    <h2 style="font-family: 'my';font-size:1.5rem ; height:5vh; margin:30px; padding:10px">- dairy milk documentary</h2>
+                </div>
+                <p style="font-family: 'my';opacity:calc(0.5); text-align: center; padding: 10px;">Dairy Milk is an informational website built using HTML, CSS, and JavaScript that presents the history, variations, and key milestones of the Cadbury Dairy Milk brand. It features a styled layout, interactive table generation using JavaScript, and a sticky header for better user experience.</p>
+                <a href="https://preeti16-commits.github.io/Dairy-Milk-web/" target="_blank">
+                    <button class="btn" style="animation: none;">VISIT HERE</button>
+                </a>
+                
+            </div>
+        </div>
+
+        <div class="forarrowimg" >
+            <img src="whitearrow.png" style="margin: 50px" class="arrow">
+        </div>
+        <br></br><br><br>
+
+        <div id="divforskillandtool">
+            <div class="skill">
+                <img src="html.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 50px; font-size: 2.5rem; margin-top: 20px; font-family: my;">HTML</p>
+            </div>
+            <div class="skill">
+                <img src="css.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">CSS</p>
+            </div>
+            <div class="skill">
+                <img src="js.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">JAVASCRIPT</p>
+            </div>
+            <div class="skill">
+                <img src="python.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">PYTHON</p>
+            </div>
+            <div class="skill">
+                <img src="chrome.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2rem; margin-top: 20px; font-family: my;">Chrome DevTools</p>
+            </div>
+            <div class="skill">
+                <img src="postman.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">POSTMAN</p>
+            </div>
+            <div class="skill">
+                <img src="api.png" class="logo" style="box-shadow: none;">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">APIs</p>
+            </div>
+            <div class="skill">
+                <img src="vs.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">VS CODE</p>
+            </div>
+            <div class="skill">
+                <img src="githublogo.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">Git hub</p>
+            </div>
+            <div class="skill">
+                <img src="git.png" class="logo" style="box-shadow: none">
+                <p style="width: 15vw; height: 70px; font-size: 2.5rem; margin-top: 20px; font-family: my;">Git</p>
+            </div>
+        </div>
+    </div>
+    <div id="forform" style="display: none;"></div>
+
+    <script>
+        let outer = document.getElementsByClassName("container")[0];
+        let h2 = document.getElementById("h2")
+        let project = document.getElementById("PROJECT");
+        let skill = document.getElementById("SKILL");
+        let home = document.getElementById("HOME");
+        let mode = document.getElementById("switch");
+        let divmode = document.getElementsByClassName("mode")[0];
+        let musicbtn = document.getElementById("music");
+        let form = document.getElementById("CONTACT");
+        let maincontainer = document.getElementById("outer");
+        let forform = document.getElementById("forform");
+        let audio = new Audio("gta.mp3");
+            audio.currentTime = 7;
+
+        let div = document.createElement("div");
+        forform.appendChild(div);
+        div.classList.add("forform")
+        
+        div.innerHTML = `
+            <form>
+                <div style="display: flex; justify-content: center">
+                    <div>
+                        <label>
+                        <p style="margin:0px; margin-top:20px; margin-left: 30px; font-family: para">NAME:</p><br>
+                        <input id="input1" type="name" placeholder="Enter your name"  spellcheck="false" required></label>
+                    </div>
+                    <div>
+                        <label>
+                        <p style="margin:0px; margin-top:20px; margin-left: 30px; font-family: para">EMAIL:</p><br>
+                        <input id="input2" type="email" placeholder="Enter your email"  spellcheck="false" required></label>
+                    </div>
+                </div>
+                <div>
+                    <label>
+                    <p style="margin:0px; margin-top:20px; margin-left: 50px; font-family: para">SUBJECT:</p><br>
+                    <textarea id="txt" maxlength="200" placeholder="Type your message" autocomplete="off" spellcheck="false" required></textarea></label>        
+                </div>
+                <button type="submit" class="btn" id="send">SEND</button>
+            </form>`
+        
+        divmode.onclick = function(){
+            if(document.body.style.backgroundColor == "black"){
+                document.body.style.backgroundColor = "#111825";
+
+                document.getElementById("off").style.display = "inline"
+                document.getElementById("on").style.display = "none"
+            }else{
+                document.body.style.backgroundColor = "black";
+                
+                document.getElementById("off").style.display = "none"
+                document.getElementById("on").style.display = "inline"
+            }
+        }
+
+        musicbtn.onclick = function(){
+            if(musicbtn.src.includes("musicoff.png")){
+                musicbtn.src = "musicon.png";
+                audio.play();
+                audio.loop = true;
+            }else{
+                musicbtn.src = "musicoff.png";
+                audio.pause();
+            }
+        }
+
+        home.onclick = function(){
+            home.style.color = "white";
+            project.style.color= "rgb(0, 179, 255)";
+            form.style.color= "rgb(0, 179, 255)";
+            maincontainer.style.display = "block";
+            forform.style.display = "none";
+            skill.style.color= "rgb(0, 179, 255)"
+        }
+        
+        project.onclick = function(){
+            home.style.color = "rgb(0, 179, 255)";
+            project.style.color= "white";
+            form.style.color= "rgb(0, 179, 255)";
+            maincontainer.style.display = "block";
+            forform.style.display = "none";
+            skill.style.color= "rgb(0, 179, 255)"
+        }
+        h2.onclick = function(){
+            home.style.color = "white";
+            project.style.color= "rgb(0, 179, 255)";
+            form.style.color= "rgb(0, 179, 255)";
+            maincontainer.style.display = "block";
+            forform.style.display = "none";
+            skill.style.color= "rgb(0, 179, 255)"
+        }
+        skill.onclick = function(){
+            skill.style.color= "white";
+            home.style.color= "rgb(0, 179, 255)";
+            project.style.color= "rgb(0, 179, 255)";
+            form.style.color= "rgb(0, 179, 255)";
+            maincontainer.style.display = "block";
+            forform.style.display = "none";
+        }
+
+        form.onclick = function(){
+            maincontainer.style.display = "none";
+            forform.style.display = "block"
+            home.style.color ="rgb(0, 179, 255)"
+            form.style.color = "white";
+            project.style.color= "rgb(0, 179, 255)";
+            skill.style.color = "rgb(0, 179, 255)"
+           
+            let send = document.getElementById("send");
+            let textinput = document.getElementById("input1");
+            let textinputtwo = document.getElementById("input2");
+            let msg = document.getElementById("txt")
+            send.onclick = function(){
+                if (msg.value.trim() !=""){
+                    alert('DONE 👍🏻')
+                }
+                send.preventdefalt()
+            }
+        }
+    </script>
+</body>
+</html>
